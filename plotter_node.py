@@ -2,7 +2,7 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
 import matplotlib
-# Usar el backend 'Agg' es fundamental en Docker para evitar errores de interfaz gráfica
+
 matplotlib.use('Agg') 
 import matplotlib.pyplot as plt
 import re
@@ -18,7 +18,7 @@ class PlotterNode(Node):
         self.temperaturas = []
 
     def listener_callback(self, msg):
-        # Buscamos solo los números dentro del mensaje de texto
+        
         match = re.search(r'\d+', msg.data)
         if match:
             temp = int(match.group())
@@ -27,7 +27,7 @@ class PlotterNode(Node):
 
     def plot_data(self):
         if not self.temperaturas:
-            return # No graficar si no hay datos
+            return 
 
         plt.figure()
         plt.plot(self.temperaturas, marker='o', linestyle='-', color='r')
@@ -38,9 +38,9 @@ class PlotterNode(Node):
 
         # Guardar la imagen en el volumen compartido
         plt.savefig('/ros2_ws/data/sensor_plot.png')
-        plt.close() # Cerrar figura para liberar memoria
+        plt.close() 
 
-        self.get_logger().info('✅ Gráfico guardado en /ros2_ws/data/sensor_plot.png')
+        self.get_logger().info('Gráfico guardado en /ros2_ws/data/sensor_plot.png')
 
 def main(args=None):
     rclpy.init(args=args)
